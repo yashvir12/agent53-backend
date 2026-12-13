@@ -42,7 +42,7 @@ When `SEED_DEMO=1` and the `users` table is empty, startup seeds:
 
 | Variable | Default | Description |
 |---|---|---|
-| `DATABASE_URL` | `sqlite:///./route53.db` | SQLAlchemy database URL |
+| `DATABASE_URL` | `sqlite:///./route53.db` | SQLAlchemy URL. `postgres://` / `postgresql://` URLs are normalized to the bundled psycopg driver (e.g. Neon). |
 | `SESSION_TTL_HOURS` | `168` | Session lifetime with "Remember me" |
 | `SESSION_SHORT_TTL_HOURS` | `12` | Session lifetime without "Remember me" |
 | `SEED_DEMO` | `1` | Seed demo user/zones on startup when the DB is empty |
@@ -77,7 +77,10 @@ This repository includes a `render.yaml` Blueprint.
 1. Push the repository to GitHub (already configured).
 2. In Render, choose **New → Blueprint**, select this repository, and apply.
 3. Set `DEMO_PASSWORD` (marked `sync: false`) in the service environment.
-4. Copy the service URL, e.g. `https://agent53-backend.onrender.com`, and use it as
+4. Set `DATABASE_URL` (marked `sync: false`) to your Postgres URL, e.g. a Neon
+   connection string (`postgresql://...?sslmode=require`). The app automatically
+   uses the bundled psycopg driver.
+5. Copy the service URL, e.g. `https://agent53-backend.onrender.com`, and use it as
    `BACKEND_URL` for the frontend deployment.
 
 `COOKIE_SECURE=1` is enabled in the Blueprint because Render serves HTTPS.

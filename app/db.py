@@ -17,11 +17,15 @@ def _set_sqlite_pragmas(dbapi_connection: Any, _connection_record: Any) -> None:
 
 
 def create_db_engine(database_url: str) -> Engine:
-    """Create a SQLAlchemy engine with SQLite PRAGMAs configured."""
+    """Create a SQLAlchemy engine, adding SQLite PRAGMAs or Postgres pool health checks."""
     connect_args: dict[str, Any] = {}
+    engine_kwargs: dict[str, Any] = {}
     if database_url.startswith("sqlite"):
         connect_args["check_same_thread"] = False
-    db_engine = create_engine(database_url, connect_args=connect_args)
+    else:
+        engine_kwargs["pool_pre_ping"] = True
+        engine_kwargs["pool_recycle"] = 300
+    db_engine = create_engine(database_url, connect_args=connect_args, **engine_kwargs)
     if database_url.startswith("sqlite"):
         event.listen(db_engine, "connect", _set_sqlite_pragmas)
     return db_engine
