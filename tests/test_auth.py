@@ -188,3 +188,42 @@ def test_seed_and_sqlite_pragmas(client: TestClient) -> None:
             select(func.count(RecordSet.id)).where(RecordSet.zone_id == "Z0123456789EXA")
         )
         assert example_count is not None and example_count >= 38
+
+
+def test_register_new_user_and_duplicate_conflict(client: TestClient) -> None:
+    resp = client.post(
+        "/api/v1/auth/register",
+        json={
+            "account_alias": "team-beta",
+            "username": "alice",
+            "password": "StrongPassword!1",
+            "display_name": "Alice",
+        },
+    )
+    assert resp.status_code == 201
+    user = resp.json()["user"]
+    assert user["username"] == "alice"
+    assert user["account_alias"] == "team-beta"
+    assert len(user["account_id"]) == 12
+    assert "r53_session" in client.cookies
+
+    # New user starts with an isolated clean account
+    zones_resp = client.get("/api/v1/hostedzones")
+    assert zones_resp.status_code == 200
+    assert zones_resp.json()["total"] == 0
+
+    hc_resp = client.get("/api/v1/health-checks")
+    assert hc_resp.status_code == 200
+    assert hc_resp.json() == []
+
+    # Duplicate registration in same account alias returns 409
+    dup = client.post(
+        "/api/v1/auth/register",
+        json={
+            "account_alias": "team-beta",
+            "username": "alice",
+            "password": "StrongPassword!1",
+        },
+    )
+    assert dup.status_code == 409
+    assert dup.json()["error"]["code"] == "AccountAlreadyExists"

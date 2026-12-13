@@ -10,6 +10,15 @@ class LoginRequest(BaseModel):
     remember: bool = False
 
 
+class RegisterRequest(BaseModel):
+    """Request body for POST /api/v1/auth/register."""
+
+    account_alias: str = Field(min_length=2, max_length=64)
+    username: str = Field(min_length=1, max_length=64)
+    password: str = Field(min_length=6, max_length=256)
+    display_name: str | None = Field(default=None, max_length=128)
+
+
 class AuthUser(BaseModel):
     """Authenticated user summary returned to the frontend."""
 

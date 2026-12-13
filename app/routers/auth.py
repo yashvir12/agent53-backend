@@ -1,3 +1,4 @@
+import secrets
 from typing import Annotated
 
 from fastapi import APIRouter, Cookie, Depends, Request, Response, status
@@ -9,13 +10,16 @@ from app.db import get_db
 from app.errors import ApiError
 from app.models.session import Session
 from app.models.user import User
-from app.schemas.auth import AuthSessionResponse, AuthUser, LoginRequest
+from app.schemas.auth import AuthSessionResponse, AuthUser, LoginRequest, RegisterRequest
 from app.security import (
     SESSION_COOKIE_NAME,
     create_session,
+    format_utc,
     get_current_user,
+    hash_password,
     hash_token,
     login_rate_limiter,
+    utc_now,
     verify_password,
 )
 
@@ -70,6 +74,67 @@ def login(
         max_age=max_age,
     )
 
+    return AuthSessionResponse(user=AuthUser.model_validate(user))
+
+
+@router.post(
+    "/register",
+    response_model=AuthSessionResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+def register(
+    payload: RegisterRequest,
+    request: Request,
+    response: Response,
+    db: Annotated[DbSession, Depends(get_db)],
+) -> AuthSessionResponse:
+    """Create a new IAM user account, seed starter Route 53 resources, and sign in."""
+    alias = payload.account_alias.strip().lower()
+    username = payload.username.strip()
+    existing = db.scalars(
+        select(User).where(
+            or_(User.account_alias == alias, User.account_id == alias),
+            User.username == username,
+        )
+    ).first()
+    if existing is not None:
+        raise ApiError(
+            "AccountAlreadyExists",
+            "An IAM user with that account alias and username already exists.",
+            status.HTTP_409_CONFLICT,
+            fields=[{"field": "username", "message": "User already exists in this account."}],
+        )
+
+    account_id = "".join(str(secrets.randbelow(10)) for _ in range(12))
+    while db.scalars(select(User).where(User.account_id == account_id)).first() is not None:
+        account_id = "".join(str(secrets.randbelow(10)) for _ in range(12))
+
+    user = User(
+        account_id=account_id,
+        account_alias=alias,
+        username=username,
+        password_hash=hash_password(payload.password),
+        display_name=(payload.display_name or username).strip(),
+        created_at=format_utc(utc_now()),
+    )
+    db.add(user)
+    db.flush()
+
+    raw_token, _session = create_session(
+        db=db,
+        user=user,
+        remember=True,
+        user_agent=request.headers.get("user-agent"),
+    )
+    response.set_cookie(
+        key=SESSION_COOKIE_NAME,
+        value=raw_token,
+        httponly=True,
+        samesite="lax",
+        path="/",
+        secure=settings.COOKIE_SECURE,
+        max_age=settings.SESSION_TTL_HOURS * 3600,
+    )
     return AuthSessionResponse(user=AuthUser.model_validate(user))
 
 
