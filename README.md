@@ -85,6 +85,36 @@ This repository includes a `render.yaml` Blueprint.
 
 `COOKIE_SECURE=1` is enabled in the Blueprint because Render serves HTTPS.
 
+### Migrate local SQLite data to Neon
+
+The application seeds demo data automatically, but you can mirror your local
+`route53.db` (including any changes made in the UI) into Neon:
+
+```bash
+cd backend
+pip install -e ".[dev]"
+export SOURCE_DATABASE_URL=sqlite:///./route53.db
+export TARGET_DATABASE_URL=postgresql://user:pass@ep-xxx.region.aws.neon.tech/neondb?sslmode=require
+python scripts/sync_sqlite_to_postgres.py
+```
+
+Use the **direct** Neon host (no `-pooler`) for this command; use the **pooled**
+host (`-pooler`) for the Render `DATABASE_URL`. The script runs `alembic upgrade
+head` on the target, replaces target rows with the SQLite rows, and resets
+Postgres sequences.
+
+## CI/CD
+
+`.github/workflows/ci.yml` runs Ruff, Mypy, Pytest, and applies Alembic
+migrations against Postgres 16 on every push/PR. On pushes to `main`, it triggers
+a Render deploy after the checks pass.
+
+Required repository secret:
+
+| Secret | Where to get it |
+|---|---|
+| `RENDER_API_KEY` | Render → Account Settings → API Keys |
+
 **Persistence:** the free plan has an ephemeral filesystem, so the SQLite database is recreated and re-seeded on every restart/redeploy. To keep data, upgrade the instance and attach a persistent disk mounted at `/data` (the `disk:` block is included, commented out, in `render.yaml`). Keep `DATABASE_URL=sqlite:////data/route53.db`.
 
 ## API overview
