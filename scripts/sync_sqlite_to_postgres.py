@@ -109,7 +109,17 @@ def main() -> int:
     source_tables = set(inspect(source_engine).get_table_names())
     target_tables = set(inspect(target_engine).get_table_names())
 
-    tables = [table for table in Base.metadata.sorted_tables if table.name in source_tables]
+    # Sessions are ephemeral and machine-local; never copy them to production.
+    skip = {
+        name.strip()
+        for name in os.environ.get("SKIP_TABLES", "sessions").split(",")
+        if name.strip()
+    }
+    tables = [
+        table
+        for table in Base.metadata.sorted_tables
+        if table.name in source_tables and table.name not in skip
+    ]
     missing = [table.name for table in tables if table.name not in target_tables]
     if missing:
         print(
