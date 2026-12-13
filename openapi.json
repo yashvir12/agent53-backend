@@ -140,6 +140,1356 @@
         }
       }
     },
+    "/api/v1/hostedzones": {
+      "get": {
+        "tags": [
+          "hostedzones"
+        ],
+        "summary": "List Zones Endpoint",
+        "description": "List hosted zones belonging to the authenticated user.",
+        "operationId": "list_zones_endpoint_api_v1_hostedzones_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "public",
+                    "private"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Type"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Name"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "name",
+                "type",
+                "record_count",
+                "created_by",
+                "comment",
+                "id"
+              ],
+              "type": "string",
+              "default": "name",
+              "title": "Sort"
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string",
+              "default": "asc",
+              "title": "Order"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Page Size"
+            }
+          },
+          {
+            "name": "r53_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "R53 Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HostedZoneListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "hostedzones"
+        ],
+        "summary": "Create Zone Endpoint",
+        "description": "Create a new public or private hosted zone.",
+        "operationId": "create_zone_endpoint_api_v1_hostedzones_post",
+        "parameters": [
+          {
+            "name": "r53_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "R53 Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HostedZoneCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HostedZoneDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hostedzones/{zid}": {
+      "get": {
+        "tags": [
+          "hostedzones"
+        ],
+        "summary": "Get Zone Endpoint",
+        "description": "Get details for a specific hosted zone.",
+        "operationId": "get_zone_endpoint_api_v1_hostedzones__zid__get",
+        "parameters": [
+          {
+            "name": "zid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Zid"
+            }
+          },
+          {
+            "name": "r53_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "R53 Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HostedZoneDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "hostedzones"
+        ],
+        "summary": "Patch Zone Endpoint",
+        "description": "Update mutable hosted zone attributes (comment only).",
+        "operationId": "patch_zone_endpoint_api_v1_hostedzones__zid__patch",
+        "parameters": [
+          {
+            "name": "zid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Zid"
+            }
+          },
+          {
+            "name": "r53_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "R53 Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HostedZonePatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HostedZoneDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "hostedzones"
+        ],
+        "summary": "Delete Zone Endpoint",
+        "description": "Delete a hosted zone if it contains no non-required records.",
+        "operationId": "delete_zone_endpoint_api_v1_hostedzones__zid__delete",
+        "parameters": [
+          {
+            "name": "zid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Zid"
+            }
+          },
+          {
+            "name": "r53_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "R53 Session"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hostedzones/{zid}/tags": {
+      "put": {
+        "tags": [
+          "hostedzones"
+        ],
+        "summary": "Replace Zone Tags Endpoint",
+        "description": "Replace the full set of tags on a hosted zone.",
+        "operationId": "replace_zone_tags_endpoint_api_v1_hostedzones__zid__tags_put",
+        "parameters": [
+          {
+            "name": "zid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Zid"
+            }
+          },
+          {
+            "name": "r53_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "R53 Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/TagItem"
+                },
+                "maxItems": 50,
+                "title": "Tags"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TagItem"
+                  },
+                  "title": "Response Replace Zone Tags Endpoint Api V1 Hostedzones  Zid  Tags Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hostedzones/{zid}/records": {
+      "get": {
+        "tags": [
+          "records"
+        ],
+        "summary": "List Records Endpoint",
+        "description": "List DNS record sets in a hosted zone.",
+        "operationId": "list_records_endpoint_api_v1_hostedzones__zid__records_get",
+        "parameters": [
+          {
+            "name": "zid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Zid"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Type"
+            }
+          },
+          {
+            "name": "routing_policy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Routing Policy"
+            }
+          },
+          {
+            "name": "alias",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "yes",
+                    "no"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Alias"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "name",
+                    "type",
+                    "ttl"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sort"
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string",
+              "default": "asc",
+              "title": "Order"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Page Size"
+            }
+          },
+          {
+            "name": "r53_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "R53 Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordSetListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "records"
+        ],
+        "summary": "Create Record Endpoint",
+        "description": "Create a single DNS record set.",
+        "operationId": "create_record_endpoint_api_v1_hostedzones__zid__records_post",
+        "parameters": [
+          {
+            "name": "zid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Zid"
+            }
+          },
+          {
+            "name": "r53_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "R53 Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordSetCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordSetOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hostedzones/{zid}/records:batch": {
+      "post": {
+        "tags": [
+          "records"
+        ],
+        "summary": "Batch Create Records Endpoint",
+        "description": "Create multiple DNS record sets atomically.",
+        "operationId": "batch_create_records_endpoint_api_v1_hostedzones__zid__records_batch_post",
+        "parameters": [
+          {
+            "name": "zid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Zid"
+            }
+          },
+          {
+            "name": "r53_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "R53 Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordSetBatchCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecordSetOut"
+                  },
+                  "title": "Response Batch Create Records Endpoint Api V1 Hostedzones  Zid  Records Batch Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hostedzones/{zid}/records:batch-delete": {
+      "post": {
+        "tags": [
+          "records"
+        ],
+        "summary": "Batch Delete Records Endpoint",
+        "description": "Delete multiple DNS record sets atomically.",
+        "operationId": "batch_delete_records_endpoint_api_v1_hostedzones__zid__records_batch_delete_post",
+        "parameters": [
+          {
+            "name": "zid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Zid"
+            }
+          },
+          {
+            "name": "r53_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "R53 Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordSetBatchDelete"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hostedzones/{zid}/records/{rid}": {
+      "get": {
+        "tags": [
+          "records"
+        ],
+        "summary": "Get Record Endpoint",
+        "description": "Get a single DNS record set.",
+        "operationId": "get_record_endpoint_api_v1_hostedzones__zid__records__rid__get",
+        "parameters": [
+          {
+            "name": "zid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Zid"
+            }
+          },
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          },
+          {
+            "name": "r53_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "R53 Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordSetOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "records"
+        ],
+        "summary": "Update Record Endpoint",
+        "description": "Update a DNS record set (name and type are immutable).",
+        "operationId": "update_record_endpoint_api_v1_hostedzones__zid__records__rid__put",
+        "parameters": [
+          {
+            "name": "zid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Zid"
+            }
+          },
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          },
+          {
+            "name": "r53_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "R53 Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordSetCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordSetOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "records"
+        ],
+        "summary": "Delete Record Endpoint",
+        "description": "Delete a single non-system DNS record set.",
+        "operationId": "delete_record_endpoint_api_v1_hostedzones__zid__records__rid__delete",
+        "parameters": [
+          {
+            "name": "zid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Zid"
+            }
+          },
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            }
+          },
+          {
+            "name": "r53_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "R53 Session"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hostedzones/{zid}/import": {
+      "post": {
+        "tags": [
+          "import-export"
+        ],
+        "summary": "Import Zone Endpoint",
+        "description": "Import records from a BIND zone file (supports dry_run and skip/overwrite modes).",
+        "operationId": "import_zone_endpoint_api_v1_hostedzones__zid__import_post",
+        "parameters": [
+          {
+            "name": "zid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Zid"
+            }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "skip",
+                "overwrite"
+              ],
+              "type": "string",
+              "default": "skip",
+              "title": "Mode"
+            }
+          },
+          {
+            "name": "dry_run",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Dry Run"
+            }
+          },
+          {
+            "name": "r53_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "R53 Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BindImportRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BindImportResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hostedzones/{zid}/export": {
+      "get": {
+        "tags": [
+          "import-export"
+        ],
+        "summary": "Export Zone Endpoint",
+        "description": "Export a hosted zone as a downloadable BIND zone file or JSON document.",
+        "operationId": "export_zone_endpoint_api_v1_hostedzones__zid__export_get",
+        "parameters": [
+          {
+            "name": "zid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Zid"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "bind",
+                "json"
+              ],
+              "type": "string",
+              "default": "bind",
+              "title": "Format"
+            }
+          },
+          {
+            "name": "r53_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "R53 Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/meta/vpcs": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "List Vpcs Endpoint",
+        "description": "Return mocked VPCs available for private hosted zone association.",
+        "operationId": "list_vpcs_endpoint_api_v1_meta_vpcs_get",
+        "parameters": [
+          {
+            "name": "r53_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "R53 Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MockVpcItem"
+                  },
+                  "title": "Response List Vpcs Endpoint Api V1 Meta Vpcs Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/meta/alias-targets": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "List Alias Targets Endpoint",
+        "description": "Return mocked AWS alias targets, optionally filtered by service type.",
+        "operationId": "list_alias_targets_endpoint_api_v1_meta_alias_targets_get",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Type"
+            }
+          },
+          {
+            "name": "r53_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "R53 Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MockAliasTargetItem"
+                  },
+                  "title": "Response List Alias Targets Endpoint Api V1 Meta Alias Targets Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/health": {
       "get": {
         "tags": [
@@ -168,6 +1518,34 @@
   },
   "components": {
     "schemas": {
+      "AliasInput": {
+        "properties": {
+          "target": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Target"
+          },
+          "hosted_zone_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Hosted Zone Id",
+            "default": "Z2FDTNDATAQYW2"
+          },
+          "evaluate_target_health": {
+            "type": "boolean",
+            "title": "Evaluate Target Health",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "target"
+        ],
+        "title": "AliasInput",
+        "description": "Alias target configuration for a record set."
+      },
       "AuthSessionResponse": {
         "properties": {
           "user": {
@@ -216,6 +1594,104 @@
         "title": "AuthUser",
         "description": "Authenticated user summary returned to the frontend."
       },
+      "BindImportErrorOut": {
+        "properties": {
+          "line": {
+            "type": "integer",
+            "title": "Line"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "line",
+          "message"
+        ],
+        "title": "BindImportErrorOut",
+        "description": "Line-numbered import error."
+      },
+      "BindImportRequest": {
+        "properties": {
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Content"
+          }
+        },
+        "type": "object",
+        "required": [
+          "content"
+        ],
+        "title": "BindImportRequest",
+        "description": "Request body for BIND zone file import."
+      },
+      "BindImportResult": {
+        "properties": {
+          "to_create": {
+            "type": "integer",
+            "title": "To Create"
+          },
+          "to_update": {
+            "type": "integer",
+            "title": "To Update"
+          },
+          "skipped": {
+            "items": {
+              "$ref": "#/components/schemas/BindImportSkippedOut"
+            },
+            "type": "array",
+            "title": "Skipped"
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/BindImportErrorOut"
+            },
+            "type": "array",
+            "title": "Errors"
+          },
+          "applied": {
+            "type": "boolean",
+            "title": "Applied"
+          }
+        },
+        "type": "object",
+        "required": [
+          "to_create",
+          "to_update",
+          "skipped",
+          "errors",
+          "applied"
+        ],
+        "title": "BindImportResult",
+        "description": "Response for BIND import (dry-run or applied)."
+      },
+      "BindImportSkippedOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "type",
+          "reason"
+        ],
+        "title": "BindImportSkippedOut",
+        "description": "Skipped record item during import."
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -228,6 +1704,221 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "HostedZoneCreate": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "comment": {
+            "type": "string",
+            "maxLength": 256,
+            "title": "Comment",
+            "default": ""
+          },
+          "is_private": {
+            "type": "boolean",
+            "title": "Is Private",
+            "default": false
+          },
+          "vpc": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VpcInput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tags": {
+            "items": {
+              "$ref": "#/components/schemas/TagItem"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Tags"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "HostedZoneCreate",
+        "description": "Request body for creating a hosted zone."
+      },
+      "HostedZoneDetail": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "is_private": {
+            "type": "boolean",
+            "title": "Is Private"
+          },
+          "comment": {
+            "type": "string",
+            "title": "Comment"
+          },
+          "created_by": {
+            "type": "string",
+            "title": "Created By"
+          },
+          "record_count": {
+            "type": "integer",
+            "title": "Record Count"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "title": "Updated At"
+          },
+          "name_servers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Name Servers"
+          },
+          "tags": {
+            "items": {
+              "$ref": "#/components/schemas/TagItem"
+            },
+            "type": "array",
+            "title": "Tags"
+          },
+          "vpcs": {
+            "items": {
+              "$ref": "#/components/schemas/VpcInput"
+            },
+            "type": "array",
+            "title": "Vpcs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "is_private",
+          "comment",
+          "created_by",
+          "record_count",
+          "created_at",
+          "updated_at",
+          "name_servers",
+          "tags",
+          "vpcs"
+        ],
+        "title": "HostedZoneDetail",
+        "description": "Full hosted zone detail including name servers, tags, and VPCs."
+      },
+      "HostedZoneListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/HostedZoneSummary"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "title": "HostedZoneListResponse",
+        "description": "Paginated list of hosted zones."
+      },
+      "HostedZonePatch": {
+        "properties": {
+          "comment": {
+            "type": "string",
+            "maxLength": 256,
+            "title": "Comment"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "comment"
+        ],
+        "title": "HostedZonePatch",
+        "description": "Request body for updating a hosted zone (comment only)."
+      },
+      "HostedZoneSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "is_private": {
+            "type": "boolean",
+            "title": "Is Private"
+          },
+          "comment": {
+            "type": "string",
+            "title": "Comment"
+          },
+          "created_by": {
+            "type": "string",
+            "title": "Created By"
+          },
+          "record_count": {
+            "type": "integer",
+            "title": "Record Count"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "is_private",
+          "comment",
+          "created_by",
+          "record_count",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "HostedZoneSummary",
+        "description": "Hosted zone item returned in list responses."
       },
       "LoginRequest": {
         "properties": {
@@ -263,6 +1954,362 @@
         ],
         "title": "LoginRequest",
         "description": "Request body for POST /api/v1/auth/login."
+      },
+      "MockAliasTargetItem": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "target": {
+            "type": "string",
+            "title": "Target"
+          },
+          "hosted_zone_id": {
+            "type": "string",
+            "title": "Hosted Zone Id"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "label",
+          "target",
+          "hosted_zone_id"
+        ],
+        "title": "MockAliasTargetItem",
+        "description": "Mocked AWS alias target metadata item."
+      },
+      "MockVpcItem": {
+        "properties": {
+          "vpc_id": {
+            "type": "string",
+            "title": "Vpc Id"
+          },
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "vpc_id",
+          "region",
+          "name"
+        ],
+        "title": "MockVpcItem",
+        "description": "Mocked VPC metadata item."
+      },
+      "RecordSetBatchCreate": {
+        "properties": {
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/RecordSetCreate"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Records"
+          }
+        },
+        "type": "object",
+        "required": [
+          "records"
+        ],
+        "title": "RecordSetBatchCreate",
+        "description": "Request body for atomic batch creation of record sets."
+      },
+      "RecordSetBatchDelete": {
+        "properties": {
+          "ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "minItems": 1,
+            "title": "Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ids"
+        ],
+        "title": "RecordSetBatchDelete",
+        "description": "Request body for atomic batch deletion of record sets."
+      },
+      "RecordSetCreate": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "title": "Name",
+            "default": ""
+          },
+          "type": {
+            "type": "string",
+            "maxLength": 16,
+            "minLength": 1,
+            "title": "Type"
+          },
+          "routing_policy": {
+            "type": "string",
+            "title": "Routing Policy",
+            "default": "simple"
+          },
+          "set_identifier": {
+            "type": "string",
+            "maxLength": 128,
+            "title": "Set Identifier",
+            "default": ""
+          },
+          "routing_config": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Routing Config"
+          },
+          "ttl": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ttl"
+          },
+          "values": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Values"
+          },
+          "alias": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AliasInput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "health_check_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Health Check Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "title": "RecordSetCreate",
+        "description": "Request body for creating or replacing a DNS record set."
+      },
+      "RecordSetListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RecordSetOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "title": "RecordSetListResponse",
+        "description": "Paginated list of DNS record sets."
+      },
+      "RecordSetOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "zone_id": {
+            "type": "string",
+            "title": "Zone Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "fqdn": {
+            "type": "string",
+            "title": "Fqdn"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "routing_policy": {
+            "type": "string",
+            "title": "Routing Policy"
+          },
+          "set_identifier": {
+            "type": "string",
+            "title": "Set Identifier"
+          },
+          "routing_config": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Routing Config"
+          },
+          "ttl": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ttl"
+          },
+          "values": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Values"
+          },
+          "alias": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AliasInput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "health_check_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Health Check Id"
+          },
+          "is_system": {
+            "type": "boolean",
+            "title": "Is System"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "zone_id",
+          "name",
+          "fqdn",
+          "type",
+          "routing_policy",
+          "set_identifier",
+          "routing_config",
+          "ttl",
+          "values",
+          "alias",
+          "health_check_id",
+          "is_system",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "RecordSetOut",
+        "description": "DNS record set response model."
+      },
+      "TagItem": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Key"
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 256,
+            "title": "Value",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "key"
+        ],
+        "title": "TagItem",
+        "description": "Key-value tag on a hosted zone."
       },
       "ValidationError": {
         "properties": {
@@ -303,6 +2350,29 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "VpcInput": {
+        "properties": {
+          "vpc_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Vpc Id"
+          },
+          "region": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Region"
+          }
+        },
+        "type": "object",
+        "required": [
+          "vpc_id",
+          "region"
+        ],
+        "title": "VpcInput",
+        "description": "VPC association for a private hosted zone."
       }
     }
   }

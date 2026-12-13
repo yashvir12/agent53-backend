@@ -9,7 +9,7 @@ from fastapi import FastAPI
 from app import db
 from app.config import settings
 from app.errors import register_exception_handlers
-from app.routers import auth
+from app.routers import auth, hosted_zones, importexport, meta, records
 from app.seed import seed_demo
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
@@ -48,6 +48,10 @@ def create_app() -> FastAPI:
 
     register_exception_handlers(application)
     application.include_router(auth.router)
+    application.include_router(hosted_zones.router)
+    application.include_router(records.router)
+    application.include_router(importexport.router)
+    application.include_router(meta.router)
 
     @application.get("/api/v1/health", tags=["health"])
     def health() -> dict[str, bool]:
